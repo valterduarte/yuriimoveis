@@ -14,9 +14,9 @@ describe('ConsorcioPage', () => {
   it('renders the process, comparison and FAQ sections', () => {
     const html = renderToString(<ConsorcioPage />)
 
-    expect(html).toContain('Como funciona um consórcio')
+    expect(html).toContain('Entenda cada etapa antes de entrar.')
     expect(html).toContain('Consórcio ou financiamento?')
-    expect(html).toContain('Perguntas sobre consórcio')
+    expect(html).toContain('O que vale saber antes de contratar')
     expect(html).toContain('Como acontece a contemplação?')
   })
 
@@ -24,7 +24,8 @@ describe('ConsorcioPage', () => {
     const html = renderToString(<ConsorcioPage />)
 
     expect(html).toContain('https://wa.me/5511972563420?text=')
-    expect(html).toContain('Tirar dúvidas no WhatsApp')
+    expect(html).toContain('Conversar com Yuri')
+    expect(html).toContain('Tirar dúvidas sobre veículos')
     expect(html).toContain('(11) 97256-3420')
   })
 
@@ -32,6 +33,6 @@ describe('ConsorcioPage', () => {
     const html = renderToString(<ConsorcioPage />)
 
     expect(html).toContain('href="/imoveis"')
-    expect(html).toContain('Explorar imóveis')
+    expect(html).toContain('Conhecer imóveis')
   })
 })
