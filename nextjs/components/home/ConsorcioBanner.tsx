@@ -3,8 +3,8 @@ import Image from 'next/image'
 import { FiArrowRight, FiHome, FiTruck } from 'react-icons/fi'
 
 const OPTIONS = [
-  { href: '/consorcio#imobiliario', title: 'Consórcio imobiliário', icon: FiHome, image: '/images/consorcio/imovel.jpg', alt: 'Casa moderna para consórcio imobiliário' },
-  { href: '/consorcio#veiculos', title: 'Consórcio de veículos', icon: FiTruck, image: '/images/consorcio/veiculo.jpg', alt: 'Veículo para consórcio de automóveis' },
+  { href: '/consorcio#imobiliario', title: 'Consórcio imobiliário', icon: FiHome, image: 'https://images.unsplash.com/photo-160058511?auto=format&fit=crop&w=900&q=80', alt: 'Casa moderna para consórcio imobiliário' },
+  { href: '/consorcio#veiculos', title: 'Consórcio de veículos', icon: FiTruck, image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80', alt: 'Veículo para consórcio de automóveis' },
 ]
 
 export default function ConsorcioBanner() {
