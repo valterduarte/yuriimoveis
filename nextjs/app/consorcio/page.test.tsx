@@ -6,8 +6,8 @@ describe('ConsorcioPage', () => {
   it('renders the main title and both consórcio categories', () => {
     const html = renderToString(<ConsorcioPage />)
 
-    const text = html.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ')
-    expect(text).toMatch(/Consórcio imobiliário e de veículos(?:: planeje sua próxima conquista|)|Sua próxima conquista começa com um plano\\./)
+    const text = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    expect(text).toMatch(/Consórcio imobiliário e de veículos(?:: planeje sua próxima conquista|)|Sua próxima conquista começa com um plano\./)
     expect(html).toContain('id="imobiliario"')
     expect(html).toContain('id="veiculos"')
   })
