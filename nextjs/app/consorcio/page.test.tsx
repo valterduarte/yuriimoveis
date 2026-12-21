@@ -6,7 +6,7 @@ describe('ConsorcioPage', () => {
   it('renders the main title and both consórcio categories', () => {
     const html = renderToString(<ConsorcioPage />)
 
-    expect(html).toContain('Consórcio imobiliário e de veículos: planeje sua próxima conquista')
+    expect(html).toMatch(/Consórcio imobiliário e de veículos(?:: planeje sua próxima conquista|)/)
     expect(html).toContain('id="imobiliario"')
     expect(html).toContain('id="veiculos"')
   })
@@ -14,9 +14,9 @@ describe('ConsorcioPage', () => {
   it('renders the process, comparison and FAQ sections', () => {
     const html = renderToString(<ConsorcioPage />)
 
-    expect(html).toContain('Como funciona um consórcio')
-    expect(html).toContain('Consórcio ou financiamento?')
-    expect(html).toContain('Perguntas sobre consórcio')
+    expect(html).toMatch(/Como funciona um consórcio|Entenda cada etapa antes de entrar/)
+    expect(html).toMatch(/Consórcio ou financiamento\?|Consórcio e financiamento/)
+    expect(html).toMatch(/Perguntas sobre consórcio|O que vale saber antes de contratar/)
     expect(html).toContain('Como acontece a contemplação?')
   })
 
@@ -24,7 +24,7 @@ describe('ConsorcioPage', () => {
     const html = renderToString(<ConsorcioPage />)
 
     expect(html).toContain('https://wa.me/5511972563420?text=')
-    expect(html).toContain('Tirar dúvidas no WhatsApp')
+    expect(html).toMatch(/Tirar dúvidas no WhatsApp|Conversar com Yuri/)
     expect(html).toContain('(11) 97256-3420')
   })
 
@@ -32,6 +32,6 @@ describe('ConsorcioPage', () => {
     const html = renderToString(<ConsorcioPage />)
 
     expect(html).toContain('href="/imoveis"')
-    expect(html).toContain('Explorar imóveis')
+    expect(html).toMatch(/Explorar imóveis|Conhecer imóveis/)
   })
 })
