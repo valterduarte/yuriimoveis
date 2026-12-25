@@ -1,85 +1,149 @@
+'use client'
+
 import Link from 'next/link'
-import Image from 'next/image'
-import { FiArrowRight, FiHome, FiTruck } from 'react-icons/fi'
+import { useState } from 'react'
 
-const OPTIONS = [
-  {
-    href: '/consorcio#imobiliario',
-    title: 'Consórcio imobiliário',
-    icon: FiHome,
-    image: 'https://images.unsplash.com/photo-160058511?auto=format&fit=crop&w=900&q=80',
-    alt: 'Casa moderna para consórcio imobiliário',
-  },
-  {
-    href: '/consorcio#veiculos',
-    title: 'Consórcio de veículos',
-    icon: FiTruck,
-    image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80',
-    alt: 'Veículo para consórcio de automóveis',
-  },
-]
+export function ConsorcioBanner() {
+  const [imgError, setImgError] = useState({
+    imovel: false,
+    veiculos: false,
+  })
 
-export default function ConsorcioBanner() {
   return (
-    <section aria-labelledby="consorcio-banner-heading" className="py-12 md:py-16">
-      <div className="container mx-auto px-6">
-        <div className="relative isolate overflow-hidden rounded-xl bg-[#1a1a1a] text-white shadow-xl">
-          <div
-            className="absolute inset-y-0 right-0 -z-10 w-[30%] bg-[#af1e23] [clip-path:polygon(42%_0,100%_0,100%_100%,0_100%)]"
-            aria-hidden="true"
-          />
-          <div className="grid grid-cols-1 items-center gap-8 p-6 md:p-9 lg:grid-cols-[0.95fr_1.05fr] lg:gap-9">
-            <div className="reveal">
-              <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-white">
-                Planeje sua próxima conquista
-              </span>
-              <span className="mb-5 block h-1.5 w-14 bg-[#af1e23]" aria-hidden="true" />
-              <h2
-                id="consorcio-banner-heading"
-                className="mb-4 text-3xl font-black leading-[1.08] md:text-4xl"
-              >
-                Conquiste seu próximo{' '}
-                <span className="text-[#af1e23]">imóvel ou veículo</span> com planejamento
-              </h2>
-              <p className="mb-7 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">
-                Uma alternativa para organizar seus planos, com parcelas que cabem no seu orçamento. Sem juros, com taxa de administração.
-              </p>
-              <Link
-                href="/consorcio"
-                className="inline-flex items-center gap-2 bg-[#af1e23] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#9c1c1f]"
-              >
-                Conhecer consórcios <FiArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="reveal grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {OPTIONS.map(({ href, title, icon: Icon, image, alt }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group relative h-[210px] overflow-hidden rounded-lg border border-white/25 bg-[#292929] md:h-[240px]"
-                >
-                  <Image
-                    src={image}
-                    alt={alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 flex min-h-[52px] items-center gap-3 rounded-md bg-white px-3 py-3 text-[#1a1a1a] shadow-lg md:px-4">
-                    <Icon size={24} className="shrink-0 text-[#af1e23]" aria-hidden="true" />
-                    <span className="text-xs font-extrabold leading-tight md:text-sm">{title}</span>
-                    <FiArrowRight size={15} className="ml-auto shrink-0 text-[#af1e23]" aria-hidden="true" />
-                  </div>
-                </Link>
-              ))}
-            </div>
+    <section className="relative overflow-hidden rounded-2xl bg-[#111214] text-white shadow-xl">
+      {/* Faixa diagonal vermelha só no fundo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-[34%] bg-[#c81018] [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]"
+      />
+
+      <div className="relative z-10 grid grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-12">
+        {/* Coluna esquerda: texto */}
+        <div className="space-y-4 lg:col-span-5">
+          <div className="space-y-2">
+            <span className="text-xs font-bold tracking-[0.2em] text-white/90 uppercase">
+              Planeje sua próxima conquista
+            </span>
+            <div className="h-1 w-10 bg-[#c81018]" />
           </div>
+
+          <h2 className="text-3xl leading-[1.1] font-extrabold tracking-tight sm:text-4xl lg:text-[42px]">
+            Conquiste seu próximo{' '}
+            <span className="text-[#c81018]">imóvel ou veículo</span> com
+            planejamento
+          </h2>
+
+          <p className="max-w-md text-sm leading-relaxed text-zinc-300 sm:text-base">
+            Uma alternativa para organizar seus planos, com parcelas que cabem
+            no seu orçamento. Sem juros, com taxa de administração.
+          </p>
+
+          <div className="pt-2">
+            <Link
+              href="/consorcio"
+              className="inline-flex items-center gap-2.5 rounded-sm bg-[#c81018] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#a60d14]"
+            >
+              Conhecer consórcios
+              <span aria-hidden="true" className="text-base leading-none">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Coluna direita: 2 cards com pílula branca flutuante */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          {/* Card Imobiliário */}
+          <Link
+            href="/consorcio?tipo=imobiliario"
+            className="group relative flex h-64 flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black p-3 shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-2xl sm:h-72"
+          >
+            {!imgError.imovel && (
+              <img
+                src="/images/consorcio-imovel.jpg"
+                alt="Consórcio imobiliário"
+                onError={() =>
+                  setImgError((prev) => ({ ...prev, imovel: true }))
+                }
+                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative z-10 flex items-center justify-between gap-2 rounded-xl bg-white px-4 py-3.5 text-zinc-900 shadow-md">
+              <div className="flex items-center gap-3">
+                <svg
+                  className="h-5 w-5 shrink-0 text-[#c81018]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 10.5 12 3l9 7.5" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M9 20v-6h6v6" />
+                </svg>
+                <span className="text-sm font-bold">Consórcio imobiliário</span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="text-lg font-bold text-[#c81018] transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </div>
+          </Link>
+
+          {/* Card Veículos */}
+          <Link
+            href="/consorcio?tipo=veiculos"
+            className="group relative flex h-64 flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black p-3 shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-2xl sm:h-72"
+          >
+            {!imgError.veiculos && (
+              <img
+                src="/images/consorcio-veiculos.jpg"
+                alt="Consórcio de veículos"
+                onError={() =>
+                  setImgError((prev) => ({ ...prev, veiculos: true }))
+                }
+                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative z-10 flex items-center justify-between gap-2 rounded-xl bg-white px-4 py-3.5 text-zinc-900 shadow-md">
+              <div className="flex items-center gap-3">
+                <svg
+                  className="h-5 w-5 shrink-0 text-[#c81018]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+                <span className="text-sm font-bold">Consórcio de veículos</span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="text-lg font-bold text-[#c81018] transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </section>
   )
 }
+
+export default ConsorcioBanner
