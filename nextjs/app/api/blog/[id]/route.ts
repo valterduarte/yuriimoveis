@@ -6,15 +6,26 @@ import { CACHE_TAG_BLOG } from '../../../../lib/api'
 import { parseBlogTags } from '../../../../lib/blog'
 import { buildBlogUpdateAssignments } from '../../../../lib/blogUpdate'
 import { badRequest, notFoundJson, parseSchema, requireUser, withErrorHandler } from '../../../../lib/apiHandler'
+import { requireAuth } from '../../../../lib/requireAuth'
+import { PRIVATE_NO_STORE } from '../../../../lib/cacheHeaders'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
-export const GET = withErrorHandler('GET /api/blog/[id]', async (_request: NextRequest, context: RouteContext) => {
+export const GET = withErrorHandler('GET /api/blog/[id]', async (request: NextRequest, context: RouteContext) => {
   const { id } = await context.params
-  const result = await getDb().query('SELECT * FROM blog_posts WHERE id = $1', [id])
+  const isAdmin = Boolean(requireAuth(request))
+  const result = await getDb().query(
+    isAdmin
+      ? 'SELECT * FROM blog_posts WHERE id = $1'
+      : 'SELECT * FROM blog_posts WHERE id = $1 AND publicado = true',
+    [id],
+  )
   if (!result.rows[0]) return notFoundJson('Post não encontrado')
   const row = result.rows[0]
-  return NextResponse.json({ ...row, tags: parseBlogTags(row.tags) })
+  return NextResponse.json(
+    { ...row, tags: parseBlogTags(row.tags) },
+    { headers: isAdmin ? PRIVATE_NO_STORE : undefined },
+  )
 })
 
 export const PUT = withErrorHandler('PUT /api/blog/[id]', async (request: NextRequest, context: RouteContext) => {

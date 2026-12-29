@@ -5,11 +5,16 @@ import { blogPostCreateSchema } from '../../../lib/schemas'
 import { CACHE_TAG_BLOG } from '../../../lib/api'
 import { parseBlogTags } from '../../../lib/blog'
 import { badRequest, parseSchema, requireUser, withErrorHandler } from '../../../lib/apiHandler'
-import { publicCacheHeaders } from '../../../lib/cacheHeaders'
+import { PRIVATE_NO_STORE, publicCacheHeaders } from '../../../lib/cacheHeaders'
 
 export const GET = withErrorHandler('GET /api/blog', async (request: NextRequest) => {
   const { searchParams } = new URL(request.url)
   const all = searchParams.get('todos') === 'true'
+  if (all) {
+    const user = requireUser(request)
+    if (user instanceof NextResponse) return user
+  }
+
   const limit = Math.min(50, Math.max(1, Number(searchParams.get('limit') || 20)))
   const page = Math.max(1, Number(searchParams.get('page') || 1))
   const offset = (page - 1) * limit
@@ -27,7 +32,9 @@ export const GET = withErrorHandler('GET /api/blog', async (request: NextRequest
   })
 
   return NextResponse.json({ posts, total, page, limit, pages: Math.ceil(total / limit) }, {
-    headers: publicCacheHeaders({ browserMaxAge: 60, cdnMaxAge: 60, swr: 300 }),
+    headers: all
+      ? PRIVATE_NO_STORE
+      : publicCacheHeaders({ browserMaxAge: 60, cdnMaxAge: 60, swr: 300 }),
   })
 })
 

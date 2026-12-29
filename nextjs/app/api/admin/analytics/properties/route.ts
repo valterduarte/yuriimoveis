@@ -7,6 +7,11 @@ import { imovelSlug } from '../../../../../lib/imovel/slug'
 import { getPropertyAnalyticsByPath } from '../../../../../lib/vercelAnalytics'
 
 const DEFAULT_DAYS = 31
+const CONSORCIO_PAGES = [
+  { label: 'Consórcio (geral)', requestPath: '/consorcio' },
+  { label: 'Consórcio imobiliário', requestPath: '/consorcio-imobiliario' },
+  { label: 'Consórcio de veículos', requestPath: '/consorcio-veiculos' },
+]
 
 const analyticsQuerySchema = z.object({
   since: z.string().datetime().optional(),
@@ -38,9 +43,13 @@ export const GET = withErrorHandler(
     const requestPaths = properties.map(
       (property) => `/imoveis/${imovelSlug(property)}`,
     )
+    const allRequestPaths = [
+      ...requestPaths,
+      ...CONSORCIO_PAGES.map((page) => page.requestPath),
+    ]
 
     const [analytics, clicksResult] = await Promise.all([
-      getPropertyAnalyticsByPath(requestPaths, since, until),
+      getPropertyAnalyticsByPath(allRequestPaths, since, until),
 
       getDb().query(
         `
@@ -80,12 +89,22 @@ export const GET = withErrorHandler(
         clicks,
       }
     })
+    const consorcio = CONSORCIO_PAGES.map((page) => {
+      const metrics = analyticsByPath.get(page.requestPath)
+      return {
+        ...page,
+        visitors: metrics?.visitors ?? 0,
+        pageviews: metrics?.pageviews ?? 0,
+        clicks: clicksByPath.get(page.requestPath) ?? 0,
+      }
+    })
 
     return NextResponse.json(
       {
         since,
         until,
         data,
+        consorcio,
       },
       {
         headers: {

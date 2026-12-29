@@ -31,6 +31,14 @@ const SOURCE_LABELS: Record<string, string> = {
   'imovel-barra-mobile': 'Imóvel (barra mobile)',
   'lista-sem-resultado': 'Lista (sem resultados)',
   'bairro-sem-resultado': 'Bairro (sem imóveis)',
+  'consorcio-cta': 'Consórcio (CTA final)',
+  'consorcio-imobiliario': 'Consórcio (CTA imobiliário)',
+  'consorcio-veiculos': 'Consórcio (CTA veículos)',
+  'consorcio-simulador': 'Consórcio (simulador)',
+  'consorcio-imobiliario-hero': 'Consórcio imobiliário (CTA do topo)',
+  'consorcio-imobiliario-cta': 'Consórcio imobiliário (CTA final)',
+  'consorcio-veiculos-hero': 'Consórcio de veículos (CTA do topo)',
+  'consorcio-veiculos-cta': 'Consórcio de veículos (CTA final)',
 }
 
 interface AdminClickStatsProps {

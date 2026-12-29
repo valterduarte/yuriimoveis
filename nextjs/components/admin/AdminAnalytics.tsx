@@ -20,6 +20,13 @@ interface AnalyticsResponse {
   since: string
   until: string
   data: PropertyAnalytics[]
+  consorcio: {
+    label: string
+    requestPath: string
+    visitors: number
+    pageviews: number
+    clicks: number
+  }[]
 }
 
 type SortKey = 'titulo' | 'pageviews' | 'visitors' | 'clicks' | 'ctr'
@@ -249,6 +256,50 @@ export default function AdminAnalytics() {
               </p>
             </div>
           </div>
+
+          <section className="rounded-md border border-gray-200 bg-white">
+            <div className="border-b border-gray-200 p-4">
+              <h2 className="text-sm font-bold uppercase tracking-wide text-gray-800">
+                Funil de consórcio
+              </h2>
+              <p className="mt-1 text-xs text-gray-500">
+                Visitas e cliques no WhatsApp no período selecionado.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full text-sm">
+                <thead>
+                  <tr className="border-b border-gray-200 bg-gray-50 text-left">
+                    <th scope="col" className="px-4 py-3 font-semibold text-gray-600">Página</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold text-gray-600">Visualizações</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold text-gray-600">Visitantes</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold text-gray-600">WhatsApp</th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold text-gray-600">CTR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.consorcio.map((page) => (
+                    <tr key={page.requestPath} className="border-b border-gray-100 last:border-0">
+                      <td className="px-4 py-3">
+                        <a
+                          href={page.requestPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-medium text-primary hover:underline"
+                        >
+                          {page.label}
+                        </a>
+                      </td>
+                      <td className="px-4 py-3 text-right">{formatNumber(page.pageviews)}</td>
+                      <td className="px-4 py-3 text-right">{formatNumber(page.visitors)}</td>
+                      <td className="px-4 py-3 text-right">{formatNumber(page.clicks)}</td>
+                      <td className="px-4 py-3 text-right">{formatCtr(page.clicks, page.pageviews)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <div className="rounded-md border border-gray-200 bg-white">
             <div className="border-b border-gray-200 p-4">

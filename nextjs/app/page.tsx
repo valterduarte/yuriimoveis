@@ -5,6 +5,7 @@ import { SITE_URL } from '../lib/config'
 import { buildPageMetadata } from '../lib/seo'
 import HeroSection from '../components/home/HeroSection'
 import FeaturedProperties from '../components/home/FeaturedProperties'
+import ConsorcioBanner from '../components/home/ConsorcioBanner'
 import CTASection from '../components/home/CTASection'
 import FAQSection from '../components/home/FAQSection'
 
@@ -42,6 +43,7 @@ export default async function Home() {
       ))}
       <HeroSection imageUrl={hero} cidadesByTipo={cidadesByTipo} bairrosPorCidade={bairrosPorCidade} />
       <FeaturedProperties properties={featuredProperties} />
+      <ConsorcioBanner />
       <FAQSection />
       <CTASection />
     </div>
