@@ -18,6 +18,7 @@
     "gsc:index-status": "tsx scripts/inspect-index-status.ts",
     "gsc:token": "tsx scripts/verify-gsc-ownership.ts token",
     "gsc:verify": "tsx scripts/verify-gsc-ownership.ts verify",
+    "psi": "tsx scripts/query-pagespeed.ts",
     "prepare": "cd .. && git config core.hooksPath nextjs/.husky || true",
     "save:graph": "bash scripts/save-today-to-graph.sh"
   },
